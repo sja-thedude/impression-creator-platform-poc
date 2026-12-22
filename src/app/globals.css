@@ -5,76 +5,76 @@
 @import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
 @import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 
-/* Light: a printed star chart. */
+/* Light: ink on paper. */
 :root {
   color-scheme: light;
-  --bg: #e9f0f0;
-  --surface: #fbfdfd;
-  --raised: #dbe6e7;
-  --line: #b7cacd;
-  --field: #6d878c;
-  --ink: #0b2027;
-  --muted: #45616a;
-  --accent: #ffb627;
-  --accent-ink: #1b1200;
-  --accent-text: #7a4f00;
+  --bg: #f8f5f6;
+  --surface: #ffffff;
+  --raised: #efe6ea;
+  --line: #dccfd5;
+  --field: #8a7b82;
+  --ink: #1a1618;
+  --muted: #5f5459;
+  --accent: #d6006f;
+  --accent-ink: #ffffff;
+  --accent-text: #ad005c;
   --good: #0f6b47;
-  --warn: #96480a;
-  --bad: #a92e22;
-  --star: #0b2027;
-  --c1: #b87400;
-  --c2: #0a7fa3;
-  --c3: #c24238;
-  --c4: #4f62c4;
-  --shadow: 0 1px 2px rgb(11 32 39 / 0.06), 0 12px 32px -16px rgb(11 32 39 / 0.22);
+  --warn: #8a4a00;
+  --bad: #b02a1a;
+  --star: #1a1618;
+  --c1: #d1006f;
+  --c2: #2468c8;
+  --c3: #a06800;
+  --c4: #7446c4;
+  --shadow: 0 1px 2px rgb(26 22 24 / 0.06), 0 12px 32px -16px rgb(26 22 24 / 0.22);
 }
 
-/* Dark: the same chart after sunset. .night keeps a section dark in both themes. */
+/* Dark: near black with a hint of plum. .night keeps a section dark in both themes. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0a181d;
-    --surface: #0f2329;
-    --raised: #17323a;
-    --line: #26454f;
-    --field: #6b8a91;
-    --ink: #eaf2f1;
-    --muted: #a0b8bb;
-    --accent: #ffb627;
-    --accent-ink: #1b1200;
-    --accent-text: #ffc656;
-    --good: #63d1a0;
-    --warn: #ffa869;
-    --bad: #ff9083;
-    --star: #f6efdd;
-    --c1: #c98500;
-    --c2: #1494b8;
-    --c3: #d4574e;
-    --c4: #6b7fd7;
+    --bg: #0a0708;
+    --surface: #141012;
+    --raised: #231b1f;
+    --line: #3d3339;
+    --field: #8d8086;
+    --ink: #f6f2f3;
+    --muted: #bdb1b6;
+    --accent: #e0007b;
+    --accent-ink: #ffffff;
+    --accent-text: #ff7db6;
+    --good: #6fd6a5;
+    --warn: #f5b25c;
+    --bad: #ff8f7d;
+    --star: #f6f2f3;
+    --c1: #e0007b;
+    --c2: #3d82e0;
+    --c3: #b87a00;
+    --c4: #8a63d8;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -20px rgb(0 0 0 / 0.7);
   }
 }
 :root[data-theme="dark"],
 .night {
   color-scheme: dark;
-  --bg: #0a181d;
-  --surface: #0f2329;
-  --raised: #17323a;
-  --line: #26454f;
-  --field: #6b8a91;
-  --ink: #eaf2f1;
-  --muted: #a0b8bb;
-  --accent: #ffb627;
-  --accent-ink: #1b1200;
-  --accent-text: #ffc656;
-  --good: #63d1a0;
-  --warn: #ffa869;
-  --bad: #ff9083;
-  --star: #f6efdd;
-  --c1: #c98500;
-  --c2: #1494b8;
-  --c3: #d4574e;
-  --c4: #6b7fd7;
+  --bg: #0a0708;
+  --surface: #141012;
+  --raised: #231b1f;
+  --line: #3d3339;
+  --field: #8d8086;
+  --ink: #f6f2f3;
+  --muted: #bdb1b6;
+  --accent: #e0007b;
+  --accent-ink: #ffffff;
+  --accent-text: #ff7db6;
+  --good: #6fd6a5;
+  --warn: #f5b25c;
+  --bad: #ff8f7d;
+  --star: #f6f2f3;
+  --c1: #e0007b;
+  --c2: #3d82e0;
+  --c3: #b87a00;
+  --c4: #8a63d8;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -20px rgb(0 0 0 / 0.7);
 }
 
@@ -214,9 +214,9 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .no-print { display: none !important; }
   :root, .night {
     color-scheme: light !important;
-    --bg: #fff !important; --surface: #fff !important; --raised: #eef3f3 !important; --line: #c2cfd1 !important; --ink: #0b2027 !important; --muted: #45616a !important;
-    --accent-text: #7a4f00 !important; --good: #0f6b47 !important; --warn: #96480a !important; --bad: #a92e22 !important;
-    --c1: #b87400 !important; --c2: #0a7fa3 !important; --c3: #c24238 !important; --c4: #4f62c4 !important; --shadow: none !important;
+    --bg: #fff !important; --surface: #fff !important; --raised: #efe6ea !important; --line: #d5c9ce !important; --ink: #1a1618 !important; --muted: #5f5459 !important;
+    --accent-text: #ad005c !important; --good: #0f6b47 !important; --warn: #8a4a00 !important; --bad: #b02a1a !important;
+    --c1: #d1006f !important; --c2: #2468c8 !important; --c3: #a06800 !important; --c4: #7446c4 !important; --shadow: none !important;
   }
   html, body { background: #fff !important; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }

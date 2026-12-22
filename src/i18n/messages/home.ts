@@ -1,0 +1,48 @@
+import { defineMessages } from "../define";
+
+export const homeText = defineMessages({
+  en: {
+    title: "The right creators, lined up.",
+    lead: "Write a brief, find creators who fit, check every caption and show the client what worked. All in one place, in English and Arabic.",
+    start: "Open the console", client: "See the client view", video: "Demo video",
+    sky: "Turn the sky. Use the arrow keys or the buttons.", drag: "Drag to turn", prev: "Previous constellation", next: "Next constellation",
+    count: (n: number) => (n === 1 ? "1 sample creator" : `${n} sample creators`),
+    match: { title: "See who fits, and why", body: "Each creator gets a score from the brief: audience, topic, language, tone, cost and how reliably they label ads. You can open any score and read the reasons.", link: "Compare creators", from: (c: string) => `Top matches for ${c}` },
+    check: { title: "Catch problems before the client does", body: "The checker spots missing ad labels and claims the brief doesn't allow, in both languages. Switch between the two captions to see it work.", link: "Check a caption", before: "First draft", after: "Fixed", draft: "Loving these cans. Honestly healthier than tea! #FirstCupLastGuest", fixed: "#ad Loving these cans. Brewed with real cardamom, no added sugar. #FirstCupLastGuest" },
+    budget: { title: "Try the budget before you spend it", body: "Move the slider to see how many people a mix of creators could reach.", link: "Open the simulator", label: "Campaign budget", reach: "Estimated people reached", creators: "Creators" },
+    sky2: { title: "Explore matches as a sky", body: "The closer a star sits to the centre, the better it fits the brief. Drag to turn it and tap a creator to see why.", link: "Explore the constellation", alt: "Creators arranged as stars around a campaign brief, with a line joining the shortlist" },
+    clientCard: { title: "Clients approve and follow results", body: "Approvals, views against plan, spend and a report ready to print.", link: "Open the client dashboard", alt: "Client dashboard with campaign totals and a chart of views against plan" },
+    creatorCard: { title: "Creators work from their phone", body: "An installable app with offers, a caption check and an assistant that knows the brief.", link: "Open the creator app", alt: "Creator app on a phone, showing campaign offers with fit scores and fees" },
+    wall: { title: "24 invented creators to try it with", body: "Drawn for this project. None of them is a real person." },
+    both: { title: "Built for both reading directions", body: "Arabic isn't a translation layer on top. Layout, charts, dragging and the caption checks all work from right to left." },
+    honest: {
+      title: "What's real, and what isn't yet",
+      nowTitle: "Works today", now: ["Matching, caption checks and budget estimates, all covered by tests", "Workers AI for brief drafts, caption rewrites and the creator assistant", "Rate limits, length limits and a sample answer when AI is busy", "A creator app that installs and opens offline"],
+      sampleTitle: "Sample only", sample: ["Every creator, brand, fee and result", "Reach estimates, which use invented averages", "Your changes, which stay in this browser"],
+      nextTitle: "Needed for a real launch", next: ["Instagram, TikTok and Snapchat sign-in with approved access", "A shared API, PostgreSQL database and background jobs", "Creator payouts, e-signatures and WhatsApp updates", "App Store and Play Store builds", "Privacy work for UAE and Saudi law"],
+    },
+    end: { title: "Take a campaign from brief to report", body: "Everything is filled with sample data, so you can click anything." },
+  },
+  ar: {
+    title: "اصطفّت النجوم لحملتك.",
+    lead: "اكتب الموجز، واعثر على صنّاع المحتوى المناسبين، وراجع كل نص، واعرض على العميل ما نجح. كل ذلك في مكان واحد بالعربية والإنجليزية.",
+    start: "افتح لوحة الوكالة", client: "شاهد لوحة العميل", video: "فيديو العرض",
+    sky: "أدر السماء بمفاتيح الأسهم أو بالأزرار.", drag: "اسحب للتدوير", prev: "الكوكبة السابقة", next: "الكوكبة التالية",
+    count: (n: number) => (n === 1 ? "صانع محتوى تجريبي واحد" : n === 2 ? "صانعا محتوى تجريبيان" : `${n} صنّاع محتوى تجريبيين`),
+    match: { title: "اعرف من يناسبك، ولماذا", body: "يحصل كل صانع محتوى على درجة وفق الموجز: الجمهور والموضوع واللغة والأسلوب والتكلفة ومدى التزامه بتوضيح الإعلانات. افتح أي درجة واقرأ أسبابها.", link: "قارن بين صنّاع المحتوى", from: (c: string) => `الأنسب لحملة ${c}` },
+    check: { title: "اكتشف المشكلات قبل العميل", body: "يكتشف المدقق غياب توضيح الإعلان والعبارات التي لا يسمح بها الموجز، باللغتين. بدّل بين النصين لترى كيف يعمل.", link: "راجع نصًا", before: "المسودة الأولى", after: "بعد التصحيح", draft: "أحببت هذه العلب، وهي صحية أكثر من الشاي! #FirstCupLastGuest", fixed: "#إعلان أحببت هذه العلب، محضّرة بهيل حقيقي وبدون سكر مضاف. #FirstCupLastGuest" },
+    budget: { title: "جرّب الميزانية قبل إنفاقها", body: "حرّك المؤشر لترى عدد من يمكن الوصول إليهم بمزيج من صنّاع المحتوى.", link: "افتح المحاكي", label: "ميزانية الحملة", reach: "عدد الأشخاص المتوقع الوصول إليهم", creators: "صنّاع المحتوى" },
+    sky2: { title: "استكشف النتائج كأنها سماء", body: "كلما اقتربت النجمة من المركز كانت أنسب للموجز. اسحب للتدوير واضغط على أي اسم لمعرفة السبب.", link: "استكشف الكوكبة", alt: "صنّاع محتوى موزّعون كالنجوم حول موجز الحملة، وخط يصل بين المختارين" },
+    clientCard: { title: "العميل يعتمد ويتابع النتائج", body: "الموافقات، والمشاهدات مقارنة بالخطة، والإنفاق، وتقرير جاهز للطباعة.", link: "افتح لوحة العميل", alt: "لوحة العميل وفيها أرقام الحملة ورسم للمشاهدات مقارنة بالخطة" },
+    creatorCard: { title: "صانع المحتوى يعمل من هاتفه", body: "تطبيق قابل للتثبيت فيه العروض ومراجعة النصوص ومساعد يعرف تفاصيل الموجز.", link: "افتح تطبيق صانع المحتوى", alt: "تطبيق صانع المحتوى على الهاتف يعرض الحملات ودرجات الملاءمة والأجور" },
+    wall: { title: "24 صانع محتوى من وحي الخيال", body: "رُسموا لهذا المشروع، ولا يمثل أي منهم شخصًا حقيقيًا." },
+    both: { title: "مصمم للقراءة في الاتجاهين", body: "العربية ليست مجرد ترجمة. التخطيط والرسوم البيانية والسحب ومراجعة النصوص تعمل كلها من اليمين إلى اليسار." },
+    honest: {
+      title: "ما الحقيقي هنا، وما الذي لم يُبنَ بعد",
+      nowTitle: "يعمل اليوم", now: ["المطابقة ومراجعة النصوص وتقدير الميزانية، وكلها مغطاة باختبارات", "Workers AI لصياغة الموجز وإعادة كتابة النصوص ومساعد صانع المحتوى", "حدود لعدد الطلبات وطول النص، وإجابة تجريبية عند انشغال الذكاء الاصطناعي", "تطبيق لصانع المحتوى يُثبّت ويفتح دون اتصال"],
+      sampleTitle: "للعرض فقط", sample: ["جميع الأسماء والعلامات والأجور والنتائج", "تقديرات الوصول، وتعتمد على متوسطات افتراضية", "تعديلاتك، وتبقى في هذا المتصفح"],
+      nextTitle: "مطلوب قبل الإطلاق الفعلي", next: ["تسجيل الدخول عبر Instagram وTikTok وSnapchat بصلاحيات معتمدة", "واجهة برمجية مشتركة وقاعدة بيانات PostgreSQL ومهام في الخلفية", "مدفوعات صنّاع المحتوى والتوقيع الإلكتروني وتحديثات WhatsApp", "نسختان لمتجري App Store وPlay Store", "متطلبات الخصوصية في الإمارات والسعودية"],
+    },
+    end: { title: "خذ حملة من الموجز إلى التقرير", body: "كل شيء مملوء ببيانات تجريبية، فاضغط على ما تشاء." },
+  },
+});
