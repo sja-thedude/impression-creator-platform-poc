@@ -1,7 +1,7 @@
 import { isLocale } from "@/i18n/define";
 import { LIMITS } from "./limits";
 import { sanitiseDraft } from "./brief-draft";
-import type { AiRequest, BriefContext } from "./types";
+import type { AiRequest, BriefContext, ChatTurn } from "./types";
 
 export type Validation = { ok: true; request: AiRequest } | { ok: false; status: 400 | 413; error: string };
 
@@ -15,6 +15,16 @@ const tidy = (value: unknown) =>
 function briefContext(value: unknown): BriefContext {
   const d = sanitiseDraft(value);
   return { brand: d.brand ?? "", product: d.product ?? "", keyMessage: d.keyMessage ?? "", approvedClaims: d.approvedClaims ?? [], bannedClaims: d.bannedClaims ?? [], hashtag: d.hashtag ?? "" };
+}
+
+/** Only the last few turns matter, and each is capped, so a long chat cannot run up the cost. */
+function chatHistory(value: unknown): ChatTurn[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((x): x is ChatTurn => Boolean(x) && typeof x === "object" && (x.role === "user" || x.role === "assistant") && typeof x.text === "string")
+    .slice(-LIMITS.historyItems)
+    .map(({ role, text }) => ({ role, text: tidy(text).slice(0, LIMITS.historyItem) }))
+    .filter((x) => x.text);
 }
 
 export function validateRequest(raw: string): Validation {
@@ -41,6 +51,15 @@ export function validateRequest(raw: string): Validation {
       if (caption.length < 3) return bad("too_short");
       if (caption.length > LIMITS.caption) return bad("too_long", 413);
       return { ok: true, request: { task: "rewrite", locale, caption, brief: briefContext(body.brief) } };
+    }
+    case "assistant": {
+      const message = tidy(body.message);
+      if (!message) return bad("too_short");
+      if (message.length > LIMITS.message) return bad("too_long", 413);
+      return {
+        ok: true,
+        request: { task: "assistant", locale, message, history: chatHistory(body.history), creator: tidy(body.creator).slice(0, 60), due: tidy(body.due).slice(0, 30), brief: briefContext(body.brief) },
+      };
     }
     default:
       return bad("unknown_task");

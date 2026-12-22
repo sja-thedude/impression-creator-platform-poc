@@ -1,5 +1,6 @@
 import { AGES, FORMATS, LANGUAGES, MARKETS, NICHES, OBJECTIVES, TONES } from "@/lib/types";
 import { checkContent, sampleRewrite } from "@/lib/content-check";
+import { sampleAnswer } from "./assistant";
 import { readJson, sampleDraft, sanitiseDraft } from "./brief-draft";
 import type { AiRequest, AiResults } from "./types";
 
@@ -58,5 +59,25 @@ Write in ${arabic ? "Arabic" : "the language of the caption"}. ${GUARD}`,
       return caption && checkContent(caption, brief).verdict === "clear" ? { caption } : null;
     },
     sample: ({ caption, brief }) => ({ caption: sampleRewrite(caption, brief) }),
+  },
+  assistant: {
+    maxTokens: 350,
+    messages: ({ message, history, creator, due, brief, locale }) => [
+      {
+        role: "system",
+        content: `You are a friendly assistant inside an app for content creators working on paid campaigns. Answer in ${languageName[locale]}, in plain words, in at most 90 words, with no markdown.
+Help with caption ideas, ad labels, what the brief allows, and deadlines. Every caption you suggest must start with ${locale === "ar" ? "#إعلان" : "#ad"} and include ${brief.hashtag || "the campaign hashtag"}. Never suggest hiding that a post is paid.
+Only use these facts. If the answer isn't here, say you don't know and suggest asking the agency.
+Creator: ${creator}. Brand: ${brief.brand}. Product: ${brief.product}. Key message: ${brief.keyMessage}. Due: ${due || "not set"}.
+May say: ${brief.approvedClaims.join("; ") || "nothing listed"}. Must not say: ${brief.bannedClaims.join("; ") || "nothing listed"}. ${GUARD}`,
+      },
+      ...history.map((h): ChatMessage => ({ role: h.role, content: h.text })),
+      { role: "user", content: message },
+    ],
+    parse: (text) => {
+      const answer = text.replace(/\*\*/g, "").trim().slice(0, 1200);
+      return answer ? { answer } : null;
+    },
+    sample: ({ message, creator, due, brief, locale }) => ({ answer: sampleAnswer(message, { creator, due, brief }, locale) }),
   },
 };

@@ -13,6 +13,8 @@ type Data = {
   /** Creator ids chosen for each brief. */
   shortlists: Record<string, string[]>;
   posts: Post[];
+  /** Campaign ids the sample creator turned down in the creator app. */
+  declined: string[];
 };
 
 type Actions = {
@@ -26,6 +28,10 @@ type Actions = {
   /** A new caption always goes back to the client. */
   writeCaption: (id: string, caption: string) => void;
   decide: (id: string, client: ClientDecision, note?: string) => void;
+  acceptOffer: (briefId: string, creatorId: string) => void;
+  declineOffer: (briefId: string) => void;
+  /** The creator app sends a checked caption straight to client review. */
+  submitPost: (id: string, caption: string) => void;
   resetAll: () => void;
 };
 
@@ -36,6 +42,7 @@ export const seed = (): Data => ({
   activeBriefId: SAMPLE_BRIEFS[0].id,
   shortlists: { zafrelle: ["layan", "maha"], nuvabri: ["noura", "abeer"], velqor: ["omar"] },
   posts: SAMPLE_POSTS,
+  declined: [],
 });
 
 export const blankBrief = (id: string): Brief => ({
@@ -78,9 +85,18 @@ export const useWorkspace = create<Workspace>()(
       movePost: (id, to) => set((s) => ({ posts: s.posts.map((p) => (p.id === id ? moved(p, to) : p)) })),
       writeCaption: (id, caption) => set((s) => ({ posts: s.posts.map((p) => (p.id === id ? { ...p, caption, client: "waiting", note: undefined } : p)) })),
       decide: (id, client, note) => set((s) => ({ posts: s.posts.map((p) => (p.id === id ? { ...p, client, note, stage: client === "approved" && p.stage === "review" ? "approved" : p.stage } : p)) })),
+      acceptOffer: (briefId, creatorId) =>
+        set((s) => {
+          const brief = s.briefs.find((b) => b.id === briefId);
+          if (!brief || s.posts.some((p) => p.briefId === briefId && p.creatorId === creatorId)) return s;
+          const post: Post = { id: `offer-${briefId}-${creatorId}`, briefId, creatorId, format: brief.formats[0] ?? "short", stage: "production", due: brief.endDate, client: "waiting", caption: "" };
+          return { posts: [...s.posts, post] };
+        }),
+      declineOffer: (briefId) => set((s) => ({ declined: [...s.declined, briefId] })),
+      submitPost: (id, caption) => set((s) => ({ posts: s.posts.map((p) => (p.id === id ? { ...p, caption, stage: "review", client: "waiting", note: undefined } : p)) })),
       resetAll: () => set(seed()),
     }),
-    { name: "icp-workspace", version: 1, storage: createJSONStorage(() => localStorage), skipHydration: true },
+    { name: "icp-workspace", version: 2, storage: createJSONStorage(() => localStorage), skipHydration: true },
   ),
 );
 
