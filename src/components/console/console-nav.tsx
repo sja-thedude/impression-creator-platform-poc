@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { motion } from "framer-motion";
-import { FileText, Orbit, Plus, RotateCcw, UsersRound } from "lucide-react";
+import { FileText, Orbit, Plus, RotateCcw, ScanSearch, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -16,6 +16,7 @@ export const CONSOLE_PAGES = [
   { key: "brief", path: "", icon: FileText },
   { key: "matches", path: "/matches", icon: UsersRound },
   { key: "constellation", path: "/constellation", icon: Orbit },
+  { key: "checker", path: "/checker", icon: ScanSearch },
 ] as const;
 
 export function ConsoleNav() {
@@ -37,7 +38,7 @@ export function ConsoleNav() {
   }, [pathname]);
 
   return (
-    <aside className="no-print lg:sticky lg:top-32 lg:self-start">
+    <aside className="no-print min-w-0 lg:sticky lg:top-32 lg:self-start">
       <div className="flex flex-wrap items-end gap-3 lg:block">
         <label className="block min-w-0 flex-1 text-sm font-semibold">
           <span className="mb-1.5 flex items-center justify-between gap-2">{t.working} <span className="font-normal lg:hidden"><SampleTag>{c.sample}</SampleTag></span></span>

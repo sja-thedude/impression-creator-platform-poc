@@ -1,6 +1,7 @@
 import { isLocale } from "@/i18n/define";
 import { LIMITS } from "./limits";
-import type { AiRequest } from "./types";
+import { sanitiseDraft } from "./brief-draft";
+import type { AiRequest, BriefContext } from "./types";
 
 export type Validation = { ok: true; request: AiRequest } | { ok: false; status: 400 | 413; error: string };
 
@@ -9,6 +10,12 @@ const bad = (error: string, status: 400 | 413 = 400): Validation => ({ ok: false
 /** Strip control characters that have no place in a prompt. */
 const tidy = (value: unknown) =>
   typeof value === "string" ? value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim() : "";
+
+/** Brief details arrive from the browser, so they get the same cleaning as model output. */
+function briefContext(value: unknown): BriefContext {
+  const d = sanitiseDraft(value);
+  return { brand: d.brand ?? "", product: d.product ?? "", keyMessage: d.keyMessage ?? "", approvedClaims: d.approvedClaims ?? [], bannedClaims: d.bannedClaims ?? [], hashtag: d.hashtag ?? "" };
+}
 
 export function validateRequest(raw: string): Validation {
   if (raw.length > LIMITS.body) return bad("too_long", 413);
@@ -28,6 +35,12 @@ export function validateRequest(raw: string): Validation {
       if (idea.length < 10) return bad("too_short");
       if (idea.length > LIMITS.idea) return bad("too_long", 413);
       return { ok: true, request: { task: "brief", locale, idea } };
+    }
+    case "rewrite": {
+      const caption = tidy(body.caption);
+      if (caption.length < 3) return bad("too_short");
+      if (caption.length > LIMITS.caption) return bad("too_long", 413);
+      return { ok: true, request: { task: "rewrite", locale, caption, brief: briefContext(body.brief) } };
     }
     default:
       return bad("unknown_task");
