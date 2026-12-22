@@ -18,7 +18,7 @@ export const common = defineMessages({
     switchLang: "العربية",
     footer: {
       about: "Built by SJA, a job applicant, to show how a creator campaign could run from brief to report. All creators, brands and numbers are invented.",
-      explore: "Explore",
+      explore: "Explore", demo: "Demo video",
       source: "Source code",
       made: "Artwork is original and made for this project.",
     },
@@ -45,7 +45,7 @@ export const common = defineMessages({
     switchLang: "English",
     footer: {
       about: "أعدّته SJA ضمن طلب توظيف لتوضيح كيف يمكن أن تسير حملة مع صنّاع المحتوى من الموجز إلى التقرير. جميع الأسماء والعلامات والأرقام من وحي الخيال.",
-      explore: "استكشف",
+      explore: "استكشف", demo: "فيديو العرض",
       source: "الشيفرة المصدرية",
       made: "الرسومات أصلية ومصممة لهذا المشروع.",
     },

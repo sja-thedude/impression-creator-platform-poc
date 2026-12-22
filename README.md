@@ -19,6 +19,7 @@ This project is being built feature by feature. Each feature lands through its o
 - **Budget simulator.** Move the budget and four creator-size sliders to compare estimated reach, engagement and cost, with audience overlap taken out.
 - **Campaign war room.** A board from brief to published. A post can't move forward if it fails the content check or the client hasn't approved it.
 - **Client dashboard.** Approve posts or ask for changes, follow reach against plan, and print or save a one-page report.
+- **Demo video.** A narrated, subtitled tour, linked from the home page.
 - **Creator app.** An installable web app where a creator accepts offers, checks and submits captions, and asks an assistant about the brief. What they submit shows up in the client dashboard.
 
 ## Run it locally
