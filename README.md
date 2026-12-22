@@ -16,6 +16,7 @@ This project is being built feature by feature. Each feature lands through its o
 - **Creator constellation.** A draggable 3D sky with the brief in the centre. Distance is the match score and direction is the topic. It works by touch, mouse, arrow keys and buttons.
 - **Content checker.** Finds missing, vague, buried or denied ad labels, banned claims from the brief, and risky health, superlative or price claims, in English and Arabic. It highlights the exact words and offers a rewrite, which must pass the same rules.
 - **Budget simulator.** Move the budget and four creator-size sliders to compare estimated reach, engagement and cost, with audience overlap taken out.
+- **Campaign war room.** A board from brief to published. A post can't move forward if it fails the content check or the client hasn't approved it.
 
 ## Run it locally
 
