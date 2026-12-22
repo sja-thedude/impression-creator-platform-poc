@@ -7,6 +7,20 @@ A creator marketing workspace: write a campaign brief, find creators who fit it,
 
 This project is being built feature by feature. Each feature lands through its own pull request into `dev`.
 
+## What's inside
+
+- **English and Arabic**, with a full right-to-left layout. Pages are served at `/en` and `/ar`.
+
+## Run it locally
+
+Needs Node 22 or newer.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run verify   # lint, types, tests and a secret scan
+```
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
