@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { motion } from "framer-motion";
-import { FileText, Orbit, Plus, RotateCcw, ScanSearch, SlidersHorizontal, UsersRound } from "lucide-react";
+import { FileText, KanbanSquare, Orbit, Plus, RotateCcw, ScanSearch, SlidersHorizontal, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -18,6 +18,7 @@ export const CONSOLE_PAGES = [
   { key: "constellation", path: "/constellation", icon: Orbit },
   { key: "checker", path: "/checker", icon: ScanSearch },
   { key: "budget", path: "/budget", icon: SlidersHorizontal },
+  { key: "board", path: "/war-room", icon: KanbanSquare },
 ] as const;
 
 export function ConsoleNav() {
