@@ -9,6 +9,7 @@ import { themeScript } from "@/components/shell/theme-toggle.script";
 import { LocaleProvider } from "@/i18n";
 import { isLocale, LOCALES } from "@/i18n/define";
 import { SITE_URL } from "@/lib/site";
+import { HydrateWorkspace } from "@/store/hydrate";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
@@ -53,6 +54,7 @@ export default async function RootLayout({ children, params }: Props) {
       <body>
         <LocaleProvider locale={locale}>
           <MotionProvider>
+            <HydrateWorkspace />
             <Header />
             <main id="main" tabIndex={-1} className="min-h-[70vh] outline-none">{children}</main>
             <Footer />

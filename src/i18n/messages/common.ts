@@ -2,6 +2,8 @@ import type { AgeBand, Format, Language, Market, Niche, Objective, Tier, Tone } 
 import { defineMessages } from "../define";
 
 const AGE: Record<AgeBand, string> = { "18-24": "18–24", "25-34": "25–34", "35-44": "35–44", "45+": "45+" };
+/** Isolated left to right, so ranges do not flip inside Arabic text. */
+const AGE_AR = Object.fromEntries(Object.entries(AGE).map(([k, v]) => [k, `\u2066${v}\u2069`])) as Record<AgeBand, string>;
 
 export const common = defineMessages({
   en: {
@@ -56,6 +58,6 @@ export const common = defineMessages({
     tone: { warm: "دافئ", playful: "مرح", expert: "خبير", cinematic: "سينمائي", honest: "صادق", premium: "راقٍ" },
     objective: { awareness: "لفت الانتباه", consideration: "بناء الاهتمام", sales: "زيادة المبيعات" },
     tier: { nano: "صغير جدًا", micro: "صغير", mid: "متوسط", macro: "كبير" },
-    age: AGE,
+    age: AGE_AR,
   },
 });
