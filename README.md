@@ -99,7 +99,7 @@ flowchart LR
 ```
 
 - **Scores and checks are ordinary code.** They live in `src/lib`, give the same answer every time and are covered by tests. AI only writes drafts, and its captions must pass the same checks before they're shown.
-- **AI requests are limited.** Each visitor gets 8 requests a minute and everyone shares 40. Input length, history length and output size are capped. If the limits are reached or the model fails, the app shows a labelled sample answer.
+- **AI requests are limited.** Each visitor gets about 8 requests a minute and everyone shares about 40; Cloudflare's limiter is approximate, so a short burst can go slightly over. Input length, history length and output size are capped. If the limits are reached or the model fails, the app shows a labelled sample answer.
 - **Pages are prerendered** for both languages and served from Cloudflare's network.
 - **Search engines are told not to index the site**, by header and meta tag.
 
