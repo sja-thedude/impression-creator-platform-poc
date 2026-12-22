@@ -10,6 +10,7 @@ This project is being built feature by feature. Each feature lands through its o
 ## What's inside
 
 - **English and Arabic**, with a full right-to-left layout. Pages are served at `/en` and `/ar`.
+- **AI with a safety net.** One endpoint calls Workers AI behind two rate limits and strict input limits. If the model is busy or offline, a clearly labelled sample answer is used instead.
 
 ## Run it locally
 
