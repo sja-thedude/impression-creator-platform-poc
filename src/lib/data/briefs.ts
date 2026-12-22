@@ -15,7 +15,7 @@ export const SAMPLE_BRIEFS: Brief[] = [
     languages: ["ar", "en"],
     formats: ["short", "stories"],
     tones: ["warm", "honest"],
-    budget: 60000,
+    budget: 90000,
     creatorsNeeded: 5,
     keyMessage: { en: "The host's coffee, ready when guests are.", ar: "قهوة المضيف، جاهزة متى حضر الضيوف." },
     approvedClaims: [

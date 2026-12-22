@@ -212,11 +212,13 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 
 @media print {
   .no-print { display: none !important; }
-  :root, :root[data-theme="dark"], .night {
-    --bg: #fff; --surface: #fff; --raised: #eef3f3; --line: #c2cfd1; --ink: #0b2027; --muted: #45616a;
-    --accent-text: #7a4f00; --good: #0f6b47; --warn: #96480a; --bad: #a92e22;
-    --c1: #b87400; --c2: #0a7fa3; --c3: #c24238; --c4: #4f62c4; --shadow: none;
+  :root, .night {
+    color-scheme: light !important;
+    --bg: #fff !important; --surface: #fff !important; --raised: #eef3f3 !important; --line: #c2cfd1 !important; --ink: #0b2027 !important; --muted: #45616a !important;
+    --accent-text: #7a4f00 !important; --good: #0f6b47 !important; --warn: #96480a !important; --bad: #a92e22 !important;
+    --c1: #b87400 !important; --c2: #0a7fa3 !important; --c3: #c24238 !important; --c4: #4f62c4 !important; --shadow: none !important;
   }
+  html, body { background: #fff !important; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   @page { margin: 14mm; }
 }

@@ -15,4 +15,8 @@ export const SAMPLE_POSTS: Post[] = [
   { id: "p11", briefId: "nuvabri", creatorId: "rima", format: "short", stage: "brief", due: "2027-02-06", client: "waiting", caption: "" },
   { id: "p12", briefId: "velqor", creatorId: "omar", format: "long", stage: "production", due: "2027-02-08", client: "waiting", caption: "" },
   { id: "p13", briefId: "velqor", creatorId: "dev", format: "long", stage: "shortlist", due: "2027-02-12", client: "waiting", caption: "" },
+  { id: "p14", briefId: "zafrelle", creatorId: "ziad", format: "long", stage: "published", due: "2027-01-12", client: "approved", caption: { en: "#ad I tasted it black, then over ice, then with my mother. Brewed with real cardamom. #FirstCupLastGuest", ar: "#إعلان تذوقتها وحدها ثم مع الثلج ثم مع أمي. محضّرة بهيل حقيقي. #FirstCupLastGuest" } },
+  { id: "p15", briefId: "zafrelle", creatorId: "maha", format: "short", stage: "published", due: "2027-01-16", client: "approved", caption: { en: "#ad School run done, guests on the way, coffee sorted. #FirstCupLastGuest", ar: "#إعلان انتهى توصيل المدرسة والضيوف في الطريق والقهوة جاهزة. #FirstCupLastGuest" } },
+  { id: "p16", briefId: "zafrelle", creatorId: "tariq", format: "short", stage: "published", due: "2027-01-18", client: "approved", caption: { en: "#ad Sunrise in the dunes, cold can in hand. No added sugar. #FirstCupLastGuest", ar: "#إعلان شروق بين الكثبان وعلبة باردة في اليد. بدون سكر مضاف. #FirstCupLastGuest" } },
+  { id: "p17", briefId: "nuvabri", creatorId: "abeer", format: "short", stage: "published", due: "2027-01-20", client: "approved", caption: { en: "#ad Day one of fourteen. Fragrance free, which my nose likes. #SkinNotFilter", ar: "#إعلان اليوم الأول من أربعة عشر. خالٍ من العطور وهذا يناسبني. #SkinNotFilter" } },
 ];

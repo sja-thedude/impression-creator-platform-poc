@@ -17,6 +17,7 @@ This project is being built feature by feature. Each feature lands through its o
 - **Content checker.** Finds missing, vague, buried or denied ad labels, banned claims from the brief, and risky health, superlative or price claims, in English and Arabic. It highlights the exact words and offers a rewrite, which must pass the same rules.
 - **Budget simulator.** Move the budget and four creator-size sliders to compare estimated reach, engagement and cost, with audience overlap taken out.
 - **Campaign war room.** A board from brief to published. A post can't move forward if it fails the content check or the client hasn't approved it.
+- **Client dashboard.** Approve posts or ask for changes, follow reach against plan, and print or save a one-page report.
 
 ## Run it locally
 
