@@ -1,10 +1,11 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
+import { Orbit } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Mark } from "@/components/art/mark";
-import { Button, Chip, PageHeading } from "@/components/ui/primitives";
-import { useMessages } from "@/i18n";
+import { Button, ButtonLink, Chip, PageHeading } from "@/components/ui/primitives";
+import { useLocale, useMessages } from "@/i18n";
 import { common } from "@/i18n/messages/common";
 import { matchText } from "@/i18n/messages/matching";
 import { CREATORS } from "@/lib/data/creators";
@@ -17,6 +18,7 @@ import { ShortlistPanel } from "./shortlist-panel";
 export function MatchList() {
   const t = useMessages(matchText);
   const c = useMessages(common);
+  const locale = useLocale();
   const brief = useActiveBrief();
   const picked = useShortlist(brief.id);
   const toggle = useWorkspace((s) => s.toggleShortlist);
@@ -28,7 +30,7 @@ export function MatchList() {
 
   return (
     <>
-      <PageHeading title={t.title} intro={t.intro} />
+      <PageHeading title={t.title} intro={t.intro} aside={<ButtonLink href={`/${locale}/console/constellation`}><Orbit size={17} aria-hidden /> {t.explore}</ButtonLink>} />
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 xl:order-none">
           <div className="mb-5 flex flex-wrap items-center gap-3">

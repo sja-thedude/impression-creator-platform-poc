@@ -13,6 +13,7 @@ This project is being built feature by feature. Each feature lands through its o
 - **AI with a safety net.** One endpoint calls Workers AI behind two rate limits and strict input limits. If the model is busy or offline, a clearly labelled sample answer is used instead.
 - **Brief builder.** Fill in the brief by hand or start from one sentence. Each finished part lights a star on the brief sheet.
 - **Creator matching.** Scores sample creators out of 100 on eight factors and explains each one in plain words. The scoring is ordinary tested code, not a model.
+- **Creator constellation.** A draggable 3D sky with the brief in the centre. Distance is the match score and direction is the topic. It works by touch, mouse, arrow keys and buttons.
 
 ## Run it locally
 
