@@ -65,7 +65,7 @@ export function CreatorApp() {
         </div>
       </div>
 
-      <section aria-label={t.title} className="order-1 flex h-[calc(100svh-7.5rem)] min-h-[520px] flex-col overflow-hidden border-line bg-bg sm:mx-auto sm:h-[760px] sm:w-[420px] sm:rounded-[34px] sm:border-[7px] sm:shadow-card lg:order-2">
+      <section aria-label={t.title} className="order-1 flex h-[calc(100svh-7.5rem)] min-h-[520px] flex-col overflow-hidden border-line bg-bg sm:mx-auto sm:h-[clamp(540px,calc(100svh-9.5rem),760px)] sm:w-[420px] sm:rounded-[34px] sm:border-[7px] sm:shadow-card lg:order-2">
         <div className="flex items-center gap-3 border-b border-line bg-surface px-4 py-3">
           <Portrait creator={me} className="size-11 rounded-full" />
           <div className="me-auto leading-tight"><h2 className="text-lg">{t.hello(f.text(me.name).split(" ")[0])}</h2><p className="text-[13px] text-muted">{t.signed}</p></div>

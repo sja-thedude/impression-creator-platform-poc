@@ -4,7 +4,7 @@ export const homeText = defineMessages({
   en: {
     title: "The right creators, lined up.",
     lead: "Write a brief, find creators who fit, check every caption and show the client what worked. All in one place, in English and Arabic.",
-    start: "Open the console", client: "See the client view", video: "Demo video",
+    start: "Open the console", video: "Demo video",
     sky: "Turn the sky. Use the arrow keys or the buttons.", drag: "Drag to turn", prev: "Previous constellation", next: "Next constellation",
     count: (n: number) => (n === 1 ? "1 sample creator" : `${n} sample creators`),
     match: { title: "See who fits, and why", body: "Each creator gets a score from the brief: audience, topic, language, tone, cost and how reliably they label ads. You can open any score and read the reasons.", link: "Compare creators", from: (c: string) => `Top matches for ${c}` },
@@ -26,7 +26,7 @@ export const homeText = defineMessages({
   ar: {
     title: "اصطفّت النجوم لحملتك.",
     lead: "اكتب الموجز، واعثر على صنّاع المحتوى المناسبين، وراجع كل نص، واعرض على العميل ما نجح. كل ذلك في مكان واحد بالعربية والإنجليزية.",
-    start: "افتح لوحة الوكالة", client: "شاهد لوحة العميل", video: "فيديو العرض",
+    start: "افتح لوحة الوكالة", video: "فيديو العرض",
     sky: "أدر السماء بمفاتيح الأسهم أو بالأزرار.", drag: "اسحب للتدوير", prev: "الكوكبة السابقة", next: "الكوكبة التالية",
     count: (n: number) => (n === 1 ? "صانع محتوى تجريبي واحد" : n === 2 ? "صانعا محتوى تجريبيان" : `${n} صنّاع محتوى تجريبيين`),
     match: { title: "اعرف من يناسبك، ولماذا", body: "يحصل كل صانع محتوى على درجة وفق الموجز: الجمهور والموضوع واللغة والأسلوب والتكلفة ومدى التزامه بتوضيح الإعلانات. افتح أي درجة واقرأ أسبابها.", link: "قارن بين صنّاع المحتوى", from: (c: string) => `الأنسب لحملة ${c}` },

@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:03.650 --> 00:00:07.608
+This is a creator platform proof of concept, built by SJA.
+
+2
+00:00:07.608 --> 00:00:11.766
+It's not an official product, and all the data is made up.
+
+3
+00:00:11.906 --> 00:00:14.761
+The home page opens on a sky you can turn.
+
+4
+00:00:14.761 --> 00:00:18.088
+Each constellation is something creators film.
+
+5
+00:00:21.238 --> 00:00:25.267
+In the agency console, a campaign can start from one sentence.
+
+6
+00:00:32.569 --> 00:00:36.477
+Workers AI drafts the brief, and you can edit every part of it.
+
+7
+00:00:38.727 --> 00:00:44.128
+Matching scores each creator on eight factors, such as audience, language and cost.
+
+8
+00:00:44.268 --> 00:00:47.716
+Open a score and you can see exactly where it came from.
+
+9
+00:00:50.866 --> 00:00:53.150
+The same matches also work as a map.
+
+10
+00:00:53.150 --> 00:00:55.887
+The closer the star, the better the fit.
+
+11
+00:01:01.087 --> 00:01:04.893
+Before anything goes live, the checker looks for missing ad labels,
+
+12
+00:01:04.893 --> 00:01:07.081
+and claims the brief doesn't allow.
+
+13
+00:01:09.781 --> 00:01:13.823
+It can suggest a safer caption, which has to pass the same checks.
+
+14
+00:01:19.723 --> 00:01:24.633
+The budget simulator estimates how many people a mix of creators could reach.
+
+15
+00:01:24.773 --> 00:01:27.932
+Move a slider, and the forecast updates straight away.
+
+16
+00:01:31.873 --> 00:01:35.109
+The war room follows each post from brief to published.
+
+17
+00:01:35.249 --> 00:01:39.141
+This one can't move ahead, because the client hasn't approved it yet.
+
+18
+00:01:41.891 --> 00:01:44.538
+So the client approves it from their own dashboard.
+
+19
+00:01:44.678 --> 00:01:49.442
+They can also follow views against the plan, see the spend, and print a report.
+
+20
+00:01:52.192 --> 00:01:57.167
+Creators get an app they can install on their phone, with offers and a caption check.
+
+21
+00:01:57.307 --> 00:02:01.229
+The assistant knows the brief, so it can answer questions right away.
+
+22
+00:02:06.379 --> 00:02:11.000
+And everything works in Arabic, with the whole layout running from right to left.
+
+23
+00:02:12.500 --> 00:02:16.284
+The live demo and the source code are both open to explore.

@@ -25,6 +25,7 @@ export function Footer() {
             <li><Link className={link} href={`/${locale}/console`}>{t.nav.console}</Link></li>
             <li><Link className={link} href={`/${locale}/client`}>{t.nav.client}</Link></li>
             <li><Link className={link} href={`/${locale}/creator`}>{t.nav.creator}</Link></li>
+            <li><Link className={link} href={`/${locale}/demo`}>{t.footer.demo}</Link></li>
             <li><a className={link} href={REPO_URL}>{t.footer.source}</a></li>
           </ul>
         </nav>

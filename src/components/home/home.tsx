@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, CircleDashed, FlaskConical } from "lucide-react";
+import { ArrowRight, Check, CircleDashed, FlaskConical, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -56,7 +56,7 @@ export function Home() {
           <p className="mt-6 max-w-[32rem] text-lg text-muted">{t.lead}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink variant="primary" href={to("/console")} className="min-h-12!">{t.start}</ButtonLink>
-            <ButtonLink href={to("/client")} className="min-h-12! bg-bg/60">{t.client}</ButtonLink>
+            <ButtonLink href={to("/demo")} className="min-h-12! bg-bg/60"><Play size={17} aria-hidden className="fill-current text-accent-text" /> {t.video}</ButtonLink>
           </div>
         </div>
       </HeroSky>
