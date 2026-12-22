@@ -1,4 +1,5 @@
 import { AGES, FORMATS, LANGUAGES, MARKETS, NICHES, OBJECTIVES, TONES } from "@/lib/types";
+import { checkContent, sampleRewrite } from "@/lib/content-check";
 import { readJson, sampleDraft, sanitiseDraft } from "./brief-draft";
 import type { AiRequest, AiResults } from "./types";
 
@@ -34,5 +35,28 @@ Write free text in ${languageName[locale]}. Keep the listed codes exactly as giv
       return draft.niches && draft.product ? draft : null;
     },
     sample: ({ idea, locale }) => sampleDraft(idea, locale),
+  },
+  rewrite: {
+    maxTokens: 500,
+    messages: ({ caption, brief }) => {
+      const arabic = /[\u0600-\u06ff]/.test(caption);
+      return [
+        {
+          role: "system",
+          content: `You fix a creator's paid post so it is honest and on brief. Return only the new caption, with no quotes or notes.
+Rules: start with ${arabic ? "#إعلان" : "#ad"}. Keep the creator's own voice, language and length. Remove health claims, superlatives, guarantees, and any price, percentage or duration that is not in the approved claims. Include ${brief.hashtag || "no extra hashtag"}. Do not invent facts.
+Brand: ${brief.brand}. Product: ${brief.product}. Key message: ${brief.keyMessage}.
+Approved claims: ${brief.approvedClaims.join("; ") || "none"}. Never say: ${brief.bannedClaims.join("; ") || "nothing listed"}.
+Write in ${arabic ? "Arabic" : "the language of the caption"}. ${GUARD}`,
+        },
+        { role: "user", content: caption },
+      ];
+    },
+    // The model's rewrite has to pass the same rules as everyone else.
+    parse: (text, { brief }) => {
+      const caption = text.replace(/^["“”\s]+|["“”\s]+$/g, "").slice(0, 1200);
+      return caption && checkContent(caption, brief).verdict === "clear" ? { caption } : null;
+    },
+    sample: ({ caption, brief }) => ({ caption: sampleRewrite(caption, brief) }),
   },
 };

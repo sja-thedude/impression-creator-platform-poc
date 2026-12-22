@@ -73,3 +73,23 @@ describe("model output", () => {
     expect(sampleDraft("إطلاق كريم بشرة جديد في الرياض بميزانية 40 ألف درهم", "ar")).toMatchObject({ niches: ["beauty"], markets: ["ksa"], budget: 40000 });
   });
 });
+
+describe("caption rewrite", () => {
+  const brief = { brand: "Zafrelle", product: "Coffee", keyMessage: "Ready when guests are.", approvedClaims: [], bannedClaims: ["helps you lose weight"], hashtag: "#FirstCup" };
+  const ask = { task: "rewrite", locale: "en", caption: "Guests loved it. It helps you lose weight.", brief } as const;
+  const reply = (text: string) => runTask(ask, env({ AI: { run: async () => ({ response: text }) } }), "v");
+
+  it("passes on a rewrite that follows the rules", async () => {
+    expect((await reply('"#ad Guests loved it. #FirstCup"')).reply).toEqual({ source: "live", data: { caption: "#ad Guests loved it. #FirstCup" } });
+  });
+  it("throws away a rewrite that still breaks them", async () => {
+    expect((await reply("Guests loved it, and it helps you lose weight! #FirstCup")).reply).toEqual({
+      source: "sample", reason: "offline", data: { caption: "#ad Guests loved it. #FirstCup" },
+    });
+  });
+  it("enforces the caption limit and cleans the brief", () => {
+    expect(validateRequest(JSON.stringify({ ...ask, caption: "a".repeat(LIMITS.caption + 1) }))).toMatchObject({ status: 413 });
+    const ok = validateRequest(JSON.stringify({ ...ask, brief: { brand: "<script>x", bannedClaims: Array(50).fill("a") } }));
+    expect(ok).toMatchObject({ ok: true, request: { brief: { brand: "scriptx", bannedClaims: ["a", "a", "a", "a"], hashtag: "" } } });
+  });
+});
