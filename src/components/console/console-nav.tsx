@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { motion } from "framer-motion";
-import { FileText, Plus, RotateCcw } from "lucide-react";
+import { FileText, Plus, RotateCcw, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -14,6 +14,7 @@ import { useWorkspace } from "@/store/workspace";
 
 export const CONSOLE_PAGES = [
   { key: "brief", path: "", icon: FileText },
+  { key: "matches", path: "/matches", icon: UsersRound },
 ] as const;
 
 export function ConsoleNav() {
@@ -38,7 +39,7 @@ export function ConsoleNav() {
     <aside className="no-print lg:sticky lg:top-32 lg:self-start">
       <div className="flex flex-wrap items-end gap-3 lg:block">
         <label className="block min-w-0 flex-1 text-sm font-semibold">
-          <span className="mb-1.5 block">{t.working}</span>
+          <span className="mb-1.5 flex items-center justify-between gap-2">{t.working} <span className="font-normal lg:hidden"><SampleTag>{c.sample}</SampleTag></span></span>
           <select className="field truncate" value={activeBriefId} onChange={(e) => selectBrief(e.target.value)}>
             {briefs.map((b) => <option key={b.id} value={b.id}>{f.text(b.campaign) || t.untitled}</option>)}
           </select>
