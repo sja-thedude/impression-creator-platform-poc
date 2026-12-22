@@ -11,6 +11,7 @@ This project is being built feature by feature. Each feature lands through its o
 
 - **English and Arabic**, with a full right-to-left layout. Pages are served at `/en` and `/ar`.
 - **AI with a safety net.** One endpoint calls Workers AI behind two rate limits and strict input limits. If the model is busy or offline, a clearly labelled sample answer is used instead.
+- **Brief builder.** Fill in the brief by hand or start from one sentence. Each finished part lights a star on the brief sheet.
 
 ## Run it locally
 

@@ -33,12 +33,12 @@ export function Chip({ active, className, ...rest }: ButtonHTMLAttributes<HTMLBu
       aria-pressed={active}
       className={clsx(
         "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-[15px] transition duration-200 active:scale-[.97]",
-        active ? "border-accent bg-accent font-semibold text-accent-ink" : "border-field text-ink hover:border-ink hover:bg-raised",
+        active ? "border-accent-text bg-accent/15 font-semibold text-ink" : "border-field text-ink hover:border-ink hover:bg-raised",
         className,
       )}
       {...rest}
     >
-      {active && <Check size={15} aria-hidden />}
+      {active && <Check size={15} strokeWidth={3} aria-hidden className="text-accent-text" />}
       {rest.children}
     </button>
   );
