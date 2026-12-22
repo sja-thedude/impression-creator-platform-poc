@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "impression-creator-platform-poc",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "impression-creator-platform-poc" }
+  ],
+  "ai": { "binding": "AI", "remote": true },
+  "ratelimits": [
+    // Per visitor, then a shared ceiling that protects the daily AI allowance.
+    { "name": "AI_VISITOR_LIMIT", "namespace_id": "71201", "simple": { "limit": 8, "period": 60 } },
+    { "name": "AI_SHARED_LIMIT", "namespace_id": "71202", "simple": { "limit": 40, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,63 @@
+import type { IssueCode } from "@/lib/content-check";
+import { defineMessages } from "../define";
+
+type Explain = Record<IssueCode, { title: string; why: string }>;
+
+export const checkerText = defineMessages({
+  en: {
+    title: "Content checker",
+    intro: "Paste a caption before it goes live. It is checked against the campaign brief and for a clear ad label.",
+    caption: "Caption", placeholder: "Paste or write the caption here",
+    try: "Try a sample",
+    samples: { risky: "Risky post", vague: "Vague label", clean: "Ready to post", arabic: "Arabic post" },
+    preview: "Preview", empty: "Your caption will appear here with any problems marked.",
+    verdict: { clear: "Ready to post", fix: "Needs a few edits", stop: "Do not post yet" },
+    found: (n: number) => (n === 0 ? "No problems found" : n === 1 ? "1 thing to fix" : `${n} things to fix`),
+    severity: { stop: "Must fix", fix: "Should fix", note: "Check" },
+    rewrite: "Suggest a safer caption", working: "Rewriting…", use: "Use this caption", suggestion: "Suggested caption",
+    live: "Written by Workers AI, then passed through the same checks.",
+    sample: "Sample rewrite. Workers AI was busy or its answer didn't pass the checks, so the risky sentences were cut instead.",
+    error: "We couldn't get a suggestion. Check your connection and try again.",
+    legal: "This is a first check, not legal advice. Advertising rules differ by country.",
+    issue: {
+      disclosure_missing: { title: "No ad label", why: "People should know this is paid for. Start the caption with #ad." },
+      disclosure_denied: { title: "Says it isn't an ad", why: "This is a paid campaign, so denying it is misleading. Remove this and add #ad." },
+      disclosure_vague: { title: "The ad label is unclear", why: "Many people won't read this as paid content. Use #ad or “paid partnership” instead." },
+      disclosure_buried: { title: "The ad label comes too late", why: "Long captions get cut off, so some people won't see it. Move it to the start." },
+      banned_claim: { title: "The brief says to avoid this", why: "The client listed this claim as one creators must not make." },
+      health_claim: { title: "Health claim", why: "Health and medical claims need proof, and the brief doesn't approve this one." },
+      absolute_claim: { title: "Claim that's hard to prove", why: "Words like “best” or “guaranteed” need evidence. Share your own experience instead." },
+      unapproved_number: { title: "Number not in the brief", why: "Prices, discounts and durations have to match the approved claims." },
+      hashtag_missing: { title: "Campaign hashtag missing", why: "Without it, this post won't be counted in the campaign report." },
+      off_topic_brand: { title: "Mentions another brand", why: "Make sure the client is happy with this mention." },
+    } as Explain,
+  },
+  ar: {
+    title: "فحص المحتوى",
+    intro: "الصق النص قبل نشره. يُفحص مقابل موجز الحملة ويُتحقق من وضوح الإشارة إلى أنه إعلان.",
+    caption: "نص المنشور", placeholder: "الصق النص أو اكتبه هنا",
+    try: "جرّب مثالًا",
+    samples: { risky: "منشور فيه مخاطر", vague: "إشارة غير واضحة", clean: "جاهز للنشر", arabic: "منشور عربي" },
+    preview: "معاينة", empty: "سيظهر النص هنا مع تمييز أي مشكلة.",
+    verdict: { clear: "جاهز للنشر", fix: "يحتاج إلى تعديلات بسيطة", stop: "لا تنشره بعد" },
+    found: (n: number) => (n === 0 ? "لا توجد مشكلات" : n === 1 ? "نقطة واحدة للتصحيح" : n === 2 ? "نقطتان للتصحيح" : `نقاط للتصحيح: ${n}`),
+    severity: { stop: "يجب تصحيحه", fix: "يُفضّل تصحيحه", note: "للمراجعة" },
+    rewrite: "اقترح نصًا أكثر أمانًا", working: "جارٍ إعادة الكتابة…", use: "استخدم هذا النص", suggestion: "النص المقترح",
+    live: "كتبه Workers AI ثم اجتاز الفحوصات نفسها.",
+    sample: "إعادة كتابة تجريبية. كانت خدمة Workers AI مشغولة أو لم يجتز جوابها الفحص، لذا حُذفت الجمل التي فيها مخاطر.",
+    error: "تعذّر الحصول على اقتراح. تحقق من اتصالك وحاول مرة أخرى.",
+    legal: "هذا فحص أولي وليس استشارة قانونية. تختلف قوانين الإعلان من بلد إلى آخر.",
+    issue: {
+      disclosure_missing: { title: "لا توجد إشارة إلى أنه إعلان", why: "من حق الجمهور أن يعرف أن المحتوى مدفوع. ابدأ النص بوسم #إعلان." },
+      disclosure_denied: { title: "ينفي أنه إعلان", why: "هذه حملة مدفوعة، ونفي ذلك مضلل. احذف العبارة وأضف #إعلان." },
+      disclosure_vague: { title: "الإشارة إلى الإعلان غير واضحة", why: "قد لا يفهم كثيرون أن المحتوى مدفوع. استخدم #إعلان أو «شراكة مدفوعة»." },
+      disclosure_buried: { title: "الإشارة إلى الإعلان متأخرة", why: "تُختصر النصوص الطويلة فلا يراها بعض الناس. انقلها إلى البداية." },
+      banned_claim: { title: "عبارة يطلب الموجز تجنبها", why: "أدرج العميل هذه العبارة ضمن ما لا يجوز قوله." },
+      health_claim: { title: "ادعاء صحي", why: "تحتاج الادعاءات الصحية والطبية إلى إثبات، والموجز لا يعتمد هذه العبارة." },
+      absolute_claim: { title: "ادعاء يصعب إثباته", why: "كلمات مثل «الأفضل» أو «مضمون» تحتاج إلى دليل. تحدّث عن تجربتك بدلًا منها." },
+      unapproved_number: { title: "رقم غير موجود في الموجز", why: "يجب أن تطابق الأسعار والخصومات والمدد العبارات المعتمدة." },
+      hashtag_missing: { title: "وسم الحملة ناقص", why: "بدونه لن يُحتسب المنشور في تقرير الحملة." },
+      off_topic_brand: { title: "يذكر علامة تجارية أخرى", why: "تأكد من موافقة العميل على ذكرها." },
+    },
+  },
+});
